@@ -11,7 +11,7 @@ permissions:
 jobs:
   test:
     name: test (py${{ matrix.python }}${{ matrix.pydantic == 'v1' && ', pydantic v1' || '' }})
-    runs-on: ubuntu-latest
+    runs-on: peak-ubuntu-24.04-4
     strategy:
       fail-fast: false
       matrix:
@@ -29,7 +29,7 @@ jobs:
         run: uv run --python ${{ matrix.python }} --with 'pydantic<2' --group dev pytest -q
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: peak-ubuntu-24.04-4
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -41,7 +41,7 @@ jobs:
   # src/supermemory must be exactly what scripts/generate produces from the
   # committed spec + fern/ + custom/ — no hand edits.
   generated:
-    runs-on: ubuntu-latest
+    runs-on: peak-ubuntu-24.04-4
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -58,7 +58,7 @@ jobs:
   # Against the real API; runs when the SUPERMEMORY_LIVE_API_KEY secret exists.
   live:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: peak-ubuntu-24.04-4
     env:
       SUPERMEMORY_LIVE_API_KEY: ${{ secrets.SUPERMEMORY_LIVE_API_KEY }}
     steps:
