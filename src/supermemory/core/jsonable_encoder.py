@@ -15,6 +15,7 @@ from enum import Enum
 from pathlib import PurePath
 from types import GeneratorType
 from typing import Any, Callable, Dict, List, Optional, Set, Union
+from urllib.parse import quote
 
 import pydantic
 from .datetime_utils import serialize_datetime
@@ -113,8 +114,11 @@ def encode_path_param(obj: Any) -> str:
 
     Ensures proper string conversion for all types, including
     booleans which need lowercase 'true'/'false' rather than
-    Python's 'True'/'False'.
+    Python's 'True'/'False'. The value is percent-encoded so it stays one
+    segment, and "", "." and ".." are rejected because URL normalisation would
+    resolve them to a parent route.
     """
-    if isinstance(obj, bool):
-        return "true" if obj else "false"
-    return str(jsonable_encoder(obj))
+    value = ("true" if obj else "false") if isinstance(obj, bool) else str(jsonable_encoder(obj))
+    if value in ("", ".", ".."):
+        raise ValueError(f'Invalid path parameter {value!r}: it must not be empty, "." or "..".')
+    return quote(value, safe="")

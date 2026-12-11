@@ -69,6 +69,40 @@ def test_routes(name: str, call: Callable[[Supermemory], Any], method: str, path
     assert request.headers["authorization"] == "Bearer sm_test"
 
 
+@pytest.mark.parametrize("bad", ["..", ".", ""])
+def test_dot_segment_and_empty_path_params_are_rejected(bad: str) -> None:
+    captured: Captured = []
+    client = _client(captured)
+    calls: list[Callable[[], Any]] = [
+        lambda: client.profile(bad),
+        lambda: client.documents.get("user_alex", bad),
+        lambda: client.connectors.delete("user_alex", bad),
+        lambda: client.connectors.list(bad),
+        lambda: client.namespaces.delete(bad),
+    ]
+    for call in calls:
+        with pytest.raises(ValueError, match="Invalid path parameter"):
+            call()
+    assert captured == []
+
+
+@pytest.mark.parametrize(
+    "doc_id,raw_path",
+    [
+        ("notes.v2", b"/ns/user_alex/document/notes.v2"),
+        ("a/../../connectors", b"/ns/user_alex/document/a%2F..%2F..%2Fconnectors"),
+        ("x?deleteDocuments=true", b"/ns/user_alex/document/x%3FdeleteDocuments%3Dtrue"),
+        ("x#f", b"/ns/user_alex/document/x%23f"),
+        ("%2e%2e", b"/ns/user_alex/document/%252e%252e"),
+    ],
+)
+def test_path_params_stay_in_their_own_segment(doc_id: str, raw_path: bytes) -> None:
+    captured: Captured = []
+    _client(captured).documents.get("user_alex", doc_id)
+    (request,) = captured
+    assert request.url.raw_path == raw_path
+
+
 def test_body_uses_api_field_names() -> None:
     captured: Captured = []
     _client(captured).search("user_alex", query="meetings", limit=5, rewrite_query=True)
