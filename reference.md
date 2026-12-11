@@ -436,6 +436,14 @@ client.list(
 <dl>
 <dd>
 
+**cursor:** `typing.Optional[str]` — Opaque cursor from a previous response's `pagination.nextCursor`. When present, `page` is ignored and results continue after the last item of the previous page. Filters, sort, order and limit must match the request that produced the cursor.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **page:** `typing.Optional[int]` — One-based page number
     
 </dd>
@@ -2981,6 +2989,170 @@ client.organization.update(
 </dl>
 </details>
 
+<details><summary><code>client.organization.<a href="src/supermemory/organization/client.py">get_organization_connector_credentials</a>() -> GetOrganizationConnectorCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+See which connectors sign users in through your own OAuth app instead of Supermemory's. Client secrets are never returned; hasClientSecret shows whether one is stored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from supermemory import Supermemory
+from supermemory.environment import SupermemoryEnvironment
+
+client = Supermemory(
+    api_key="<token>",
+    environment=SupermemoryEnvironment.DEFAULT,
+)
+
+client.organization.get_organization_connector_credentials()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organization.<a href="src/supermemory/organization/client.py">patch_organization_connector_credentials</a>(...) -> PatchOrganizationConnectorCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Connect Google Drive, Notion, OneDrive or GitHub through your own OAuth app, so users see your app on the consent screen. Send clientId, clientSecret and enabled: true for a provider; omitted providers and fields stay unchanged. Register https://api.supermemory.ai/v3/connections/auth/callback/{provider} as the app's redirect URI. Requires an admin or owner.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from supermemory import Supermemory
+from supermemory.environment import SupermemoryEnvironment
+
+client = Supermemory(
+    api_key="<token>",
+    environment=SupermemoryEnvironment.DEFAULT,
+)
+
+client.organization.patch_organization_connector_credentials(
+    notion={
+        "client_id": "1a2b3c4d-0000-0000-0000-000000000000",
+        "client_secret": "secret_abc123",
+        "enabled": True
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**google_drive:** `typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDrive]` — Google Drive OAuth app
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notion:** `typing.Optional[PatchOrganizationConnectorCredentialsRequestNotion]` — Notion OAuth app
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**onedrive:** `typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedrive]` — OneDrive OAuth app
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**github:** `typing.Optional[PatchOrganizationConnectorCredentialsRequestGithub]` — GitHub OAuth app
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Content Management
 <details><summary><code>client.content_management.<a href="src/supermemory/content_management/client.py">post_ns_by_namespace_list_documents_memory_counts</a>(...) -> PostNsByNamespaceListDocumentsMemoryCountsResponse</code></summary>
 <dl>
@@ -3047,6 +3219,119 @@ client.content_management.post_ns_by_namespace_list_documents_memory_counts(
 <dd>
 
 **ids:** `typing.List[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.content_management.<a href="src/supermemory/content_management/client.py">post_ns_by_namespace_graph</a>(...) -> PostNsByNamespaceGraphResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through a namespace's documents with their memories as graph nodes and edges, for example to render @supermemory/memory-graph. Pass nextCursor back as cursor until it is null.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from supermemory import Supermemory
+from supermemory.environment import SupermemoryEnvironment
+
+client = Supermemory(
+    api_key="<token>",
+    environment=SupermemoryEnvironment.DEFAULT,
+)
+
+client.content_management.post_ns_by_namespace_graph(
+    namespace="user_alex",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**namespace:** `str` — The isolated namespace. This can be an ID for your user, a project ID, or any other identifier you wish to use to scope documents.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filter:** `typing.Optional[FilterExpression]` — A type-safe metadata filter predicate or nested and/or expression with up to 5 levels of nesting
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[PostNsByNamespaceGraphRequestSort]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `typing.Optional[SortOrder]` 
     
 </dd>
 </dl>
