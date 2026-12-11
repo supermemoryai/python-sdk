@@ -6,16 +6,16 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .namespace import Namespace
-from .pagination import Pagination
+from .namespace_list_pagination import NamespaceListPagination
 
 
 class NamespaceList(UncheckedBaseModel):
     namespaces: typing.List[Namespace] = pydantic.Field()
     """
-    Namespaces on this page, newest first
+    Namespaces on this page, most recently active first
     """
 
-    pagination: Pagination = pydantic.Field()
+    pagination: NamespaceListPagination = pydantic.Field()
     """
     Pagination metadata
     """

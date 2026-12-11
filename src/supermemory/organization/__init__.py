@@ -2,3 +2,122 @@
 
 # isort: skip_file
 
+import typing
+from importlib import import_module
+
+if typing.TYPE_CHECKING:
+    from .types import (
+        GetOrganizationConnectorCredentialsResponse,
+        GetOrganizationConnectorCredentialsResponseGithub,
+        GetOrganizationConnectorCredentialsResponseGoogleDrive,
+        GetOrganizationConnectorCredentialsResponseNotion,
+        GetOrganizationConnectorCredentialsResponseOnedrive,
+        PatchOrganizationConnectorCredentialsRequestGithub,
+        PatchOrganizationConnectorCredentialsRequestGoogleDrive,
+        PatchOrganizationConnectorCredentialsRequestNotion,
+        PatchOrganizationConnectorCredentialsRequestOnedrive,
+        PatchOrganizationConnectorCredentialsResponse,
+        PatchOrganizationConnectorCredentialsResponseGithub,
+        PatchOrganizationConnectorCredentialsResponseGoogleDrive,
+        PatchOrganizationConnectorCredentialsResponseNotion,
+        PatchOrganizationConnectorCredentialsResponseOnedrive,
+    )
+    from .requests import (
+        GetOrganizationConnectorCredentialsResponseGithubParams,
+        GetOrganizationConnectorCredentialsResponseGoogleDriveParams,
+        GetOrganizationConnectorCredentialsResponseNotionParams,
+        GetOrganizationConnectorCredentialsResponseOnedriveParams,
+        GetOrganizationConnectorCredentialsResponseParams,
+        PatchOrganizationConnectorCredentialsRequestGithubParams,
+        PatchOrganizationConnectorCredentialsRequestGoogleDriveParams,
+        PatchOrganizationConnectorCredentialsRequestNotionParams,
+        PatchOrganizationConnectorCredentialsRequestOnedriveParams,
+        PatchOrganizationConnectorCredentialsResponseGithubParams,
+        PatchOrganizationConnectorCredentialsResponseGoogleDriveParams,
+        PatchOrganizationConnectorCredentialsResponseNotionParams,
+        PatchOrganizationConnectorCredentialsResponseOnedriveParams,
+        PatchOrganizationConnectorCredentialsResponseParams,
+    )
+_dynamic_imports: typing.Dict[str, str] = {
+    "GetOrganizationConnectorCredentialsResponse": ".types",
+    "GetOrganizationConnectorCredentialsResponseGithub": ".types",
+    "GetOrganizationConnectorCredentialsResponseGithubParams": ".requests",
+    "GetOrganizationConnectorCredentialsResponseGoogleDrive": ".types",
+    "GetOrganizationConnectorCredentialsResponseGoogleDriveParams": ".requests",
+    "GetOrganizationConnectorCredentialsResponseNotion": ".types",
+    "GetOrganizationConnectorCredentialsResponseNotionParams": ".requests",
+    "GetOrganizationConnectorCredentialsResponseOnedrive": ".types",
+    "GetOrganizationConnectorCredentialsResponseOnedriveParams": ".requests",
+    "GetOrganizationConnectorCredentialsResponseParams": ".requests",
+    "PatchOrganizationConnectorCredentialsRequestGithub": ".types",
+    "PatchOrganizationConnectorCredentialsRequestGithubParams": ".requests",
+    "PatchOrganizationConnectorCredentialsRequestGoogleDrive": ".types",
+    "PatchOrganizationConnectorCredentialsRequestGoogleDriveParams": ".requests",
+    "PatchOrganizationConnectorCredentialsRequestNotion": ".types",
+    "PatchOrganizationConnectorCredentialsRequestNotionParams": ".requests",
+    "PatchOrganizationConnectorCredentialsRequestOnedrive": ".types",
+    "PatchOrganizationConnectorCredentialsRequestOnedriveParams": ".requests",
+    "PatchOrganizationConnectorCredentialsResponse": ".types",
+    "PatchOrganizationConnectorCredentialsResponseGithub": ".types",
+    "PatchOrganizationConnectorCredentialsResponseGithubParams": ".requests",
+    "PatchOrganizationConnectorCredentialsResponseGoogleDrive": ".types",
+    "PatchOrganizationConnectorCredentialsResponseGoogleDriveParams": ".requests",
+    "PatchOrganizationConnectorCredentialsResponseNotion": ".types",
+    "PatchOrganizationConnectorCredentialsResponseNotionParams": ".requests",
+    "PatchOrganizationConnectorCredentialsResponseOnedrive": ".types",
+    "PatchOrganizationConnectorCredentialsResponseOnedriveParams": ".requests",
+    "PatchOrganizationConnectorCredentialsResponseParams": ".requests",
+}
+
+
+def __getattr__(attr_name: str) -> typing.Any:
+    module_name = _dynamic_imports.get(attr_name)
+    if module_name is None:
+        raise AttributeError(f"No {attr_name} found in _dynamic_imports for module name -> {__name__}")
+    try:
+        module = import_module(module_name, __package__)
+        if module_name == f".{attr_name}":
+            return module
+        else:
+            return getattr(module, attr_name)
+    except ImportError as e:
+        raise ImportError(f"Failed to import {attr_name} from {module_name}: {e}") from e
+    except AttributeError as e:
+        raise AttributeError(f"Failed to get {attr_name} from {module_name}: {e}") from e
+
+
+def __dir__():
+    lazy_attrs = list(_dynamic_imports.keys())
+    return sorted(lazy_attrs)
+
+
+__all__ = [
+    "GetOrganizationConnectorCredentialsResponse",
+    "GetOrganizationConnectorCredentialsResponseGithub",
+    "GetOrganizationConnectorCredentialsResponseGithubParams",
+    "GetOrganizationConnectorCredentialsResponseGoogleDrive",
+    "GetOrganizationConnectorCredentialsResponseGoogleDriveParams",
+    "GetOrganizationConnectorCredentialsResponseNotion",
+    "GetOrganizationConnectorCredentialsResponseNotionParams",
+    "GetOrganizationConnectorCredentialsResponseOnedrive",
+    "GetOrganizationConnectorCredentialsResponseOnedriveParams",
+    "GetOrganizationConnectorCredentialsResponseParams",
+    "PatchOrganizationConnectorCredentialsRequestGithub",
+    "PatchOrganizationConnectorCredentialsRequestGithubParams",
+    "PatchOrganizationConnectorCredentialsRequestGoogleDrive",
+    "PatchOrganizationConnectorCredentialsRequestGoogleDriveParams",
+    "PatchOrganizationConnectorCredentialsRequestNotion",
+    "PatchOrganizationConnectorCredentialsRequestNotionParams",
+    "PatchOrganizationConnectorCredentialsRequestOnedrive",
+    "PatchOrganizationConnectorCredentialsRequestOnedriveParams",
+    "PatchOrganizationConnectorCredentialsResponse",
+    "PatchOrganizationConnectorCredentialsResponseGithub",
+    "PatchOrganizationConnectorCredentialsResponseGithubParams",
+    "PatchOrganizationConnectorCredentialsResponseGoogleDrive",
+    "PatchOrganizationConnectorCredentialsResponseGoogleDriveParams",
+    "PatchOrganizationConnectorCredentialsResponseNotion",
+    "PatchOrganizationConnectorCredentialsResponseNotionParams",
+    "PatchOrganizationConnectorCredentialsResponseOnedrive",
+    "PatchOrganizationConnectorCredentialsResponseOnedriveParams",
+    "PatchOrganizationConnectorCredentialsResponseParams",
+]
