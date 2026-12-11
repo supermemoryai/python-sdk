@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   publish:
-    runs-on: peak-ubuntu-24.04-4
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
