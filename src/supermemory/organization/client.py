@@ -10,6 +10,20 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.organization import Organization
 from .raw_client import AsyncRawOrganizationClient, RawOrganizationClient
+from .requests.patch_organization_connector_credentials_request_github import (
+    PatchOrganizationConnectorCredentialsRequestGithubParams,
+)
+from .requests.patch_organization_connector_credentials_request_google_drive import (
+    PatchOrganizationConnectorCredentialsRequestGoogleDriveParams,
+)
+from .requests.patch_organization_connector_credentials_request_notion import (
+    PatchOrganizationConnectorCredentialsRequestNotionParams,
+)
+from .requests.patch_organization_connector_credentials_request_onedrive import (
+    PatchOrganizationConnectorCredentialsRequestOnedriveParams,
+)
+from .types.get_organization_connector_credentials_response import GetOrganizationConnectorCredentialsResponse
+from .types.patch_organization_connector_credentials_response import PatchOrganizationConnectorCredentialsResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -101,6 +115,98 @@ class OrganizationClient:
         """
         _response = self._raw_client.update(
             organizational_context=organizational_context, request_options=request_options
+        )
+        return _response.data
+
+    def get_organization_connector_credentials(
+        self,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> GetOrganizationConnectorCredentialsResponse:
+        """
+        See which connectors sign users in through your own OAuth app instead of Supermemory's. Client secrets are never returned; hasClientSecret shows whether one is stored.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetOrganizationConnectorCredentialsResponse
+            OAuth credentials for each connector
+
+        Examples
+        --------
+        from supermemory import Supermemory
+
+        client = Supermemory(
+            api_key="YOUR_API_KEY",
+        )
+        client.organization.get_organization_connector_credentials()
+        """
+        _response = self._raw_client.get_organization_connector_credentials(request_options=request_options)
+        return _response.data
+
+    def patch_organization_connector_credentials(
+        self,
+        *,
+        google_drive: typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams] = OMIT,
+        notion: typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams] = OMIT,
+        onedrive: typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams] = OMIT,
+        github: typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> PatchOrganizationConnectorCredentialsResponse:
+        """
+        Connect Google Drive, Notion, OneDrive or GitHub through your own OAuth app, so users see your app on the consent screen. Send clientId, clientSecret and enabled: true for a provider; omitted providers and fields stay unchanged. Register https://api.supermemory.ai/v3/connections/auth/callback/{provider} as the app's redirect URI. Requires an admin or owner.
+
+        Parameters
+        ----------
+        google_drive : typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams]
+            Google Drive OAuth app
+
+        notion : typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams]
+            Notion OAuth app
+
+        onedrive : typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams]
+            OneDrive OAuth app
+
+        github : typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams]
+            GitHub OAuth app
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PatchOrganizationConnectorCredentialsResponse
+            Updated OAuth credentials for each connector
+
+        Examples
+        --------
+        from supermemory import Supermemory
+
+        client = Supermemory(
+            api_key="YOUR_API_KEY",
+        )
+        client.organization.patch_organization_connector_credentials(
+            notion={
+                "client_id": "1a2b3c4d-0000-0000-0000-000000000000",
+                "client_secret": "secret_abc123",
+                "enabled": True,
+            },
+        )
+        """
+        _response = self._raw_client.patch_organization_connector_credentials(
+            google_drive=google_drive, notion=notion, onedrive=onedrive, github=github, request_options=request_options
         )
         return _response.data
 
@@ -207,5 +313,113 @@ class AsyncOrganizationClient:
         """
         _response = await self._raw_client.update(
             organizational_context=organizational_context, request_options=request_options
+        )
+        return _response.data
+
+    async def get_organization_connector_credentials(
+        self,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> GetOrganizationConnectorCredentialsResponse:
+        """
+        See which connectors sign users in through your own OAuth app instead of Supermemory's. Client secrets are never returned; hasClientSecret shows whether one is stored.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetOrganizationConnectorCredentialsResponse
+            OAuth credentials for each connector
+
+        Examples
+        --------
+        import asyncio
+
+        from supermemory import AsyncSupermemory
+
+        client = AsyncSupermemory(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.organization.get_organization_connector_credentials()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_organization_connector_credentials(request_options=request_options)
+        return _response.data
+
+    async def patch_organization_connector_credentials(
+        self,
+        *,
+        google_drive: typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams] = OMIT,
+        notion: typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams] = OMIT,
+        onedrive: typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams] = OMIT,
+        github: typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> PatchOrganizationConnectorCredentialsResponse:
+        """
+        Connect Google Drive, Notion, OneDrive or GitHub through your own OAuth app, so users see your app on the consent screen. Send clientId, clientSecret and enabled: true for a provider; omitted providers and fields stay unchanged. Register https://api.supermemory.ai/v3/connections/auth/callback/{provider} as the app's redirect URI. Requires an admin or owner.
+
+        Parameters
+        ----------
+        google_drive : typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams]
+            Google Drive OAuth app
+
+        notion : typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams]
+            Notion OAuth app
+
+        onedrive : typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams]
+            OneDrive OAuth app
+
+        github : typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams]
+            GitHub OAuth app
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PatchOrganizationConnectorCredentialsResponse
+            Updated OAuth credentials for each connector
+
+        Examples
+        --------
+        import asyncio
+
+        from supermemory import AsyncSupermemory
+
+        client = AsyncSupermemory(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.organization.patch_organization_connector_credentials(
+                notion={
+                    "client_id": "1a2b3c4d-0000-0000-0000-000000000000",
+                    "client_secret": "secret_abc123",
+                    "enabled": True,
+                },
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.patch_organization_connector_credentials(
+            google_drive=google_drive, notion=notion, onedrive=onedrive, github=github, request_options=request_options
         )
         return _response.data
