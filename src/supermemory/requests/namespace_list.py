@@ -4,16 +4,16 @@ import typing
 
 import typing_extensions
 from .namespace import NamespaceParams
-from .pagination import PaginationParams
+from .namespace_list_pagination import NamespaceListPaginationParams
 
 
 class NamespaceListParams(typing_extensions.TypedDict):
     namespaces: typing.Sequence[NamespaceParams]
     """
-    Namespaces on this page, newest first
+    Namespaces on this page, most recently active first
     """
 
-    pagination: PaginationParams
+    pagination: NamespaceListPaginationParams
     """
     Pagination metadata
     """
