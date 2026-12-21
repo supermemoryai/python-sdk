@@ -92,6 +92,45 @@ def test_with_options_keeps_settings() -> None:
     assert captured[0].headers["x-extra"] == "1"
 
 
+def test_with_options_clears_default_headers_and_query() -> None:
+    captured: list[httpx.Request] = []
+    client = _client(_ok(captured), default_headers={"X-App": "demo"}, default_query={"trace": "1"})
+    client.with_options(set_default_headers={}).namespaces.list()
+    client.with_options(set_default_query={}).namespaces.list()
+    client.with_options(set_default_headers={}, set_default_query={}).namespaces.list()
+    client.namespaces.list()
+
+    assert [(r.headers.get("X-App"), r.url.params.get("trace")) for r in captured] == [
+        (None, "1"),
+        ("demo", None),
+        (None, None),
+        ("demo", "1"),
+    ]
+
+
+@pytest.mark.asyncio
+async def test_async_with_options_clears_default_headers_and_query() -> None:
+    captured: list[httpx.Request] = []
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_ok(captured))) as http_client:
+        client = AsyncSupermemory(
+            api_key="sm_test",
+            http_client=http_client,
+            default_headers={"X-App": "demo"},
+            default_query={"trace": "1"},
+        )
+        await client.with_options(set_default_headers={}).namespaces.list()
+        await client.with_options(set_default_query={}).namespaces.list()
+        await client.with_options(set_default_headers={}, set_default_query={}).namespaces.list()
+        await client.namespaces.list()
+
+    assert [(r.headers.get("X-App"), r.url.params.get("trace")) for r in captured] == [
+        (None, "1"),
+        ("demo", None),
+        (None, None),
+        ("demo", "1"),
+    ]
+
+
 @pytest.mark.parametrize(
     "status,cls",
     [
