@@ -37,7 +37,7 @@ class Document(UncheckedBaseModel):
 
     content: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Canonical extracted text used for processing and recall
+    Extracted text or a temporary download URL for a native image
     """
 
     metadata: typing.Dict[str, typing.Any] = pydantic.Field()
@@ -47,7 +47,7 @@ class Document(UncheckedBaseModel):
 
     system: DocumentSystem = pydantic.Field()
     """
-    Processing status, lifecycle timestamps, and storage path maintained by Supermemory
+    Ingestion source, processing status, lifecycle timestamps, and storage path maintained by Supermemory
     """
 
     chunks: typing.Optional[typing.List[Chunk]] = pydantic.Field(default=None)

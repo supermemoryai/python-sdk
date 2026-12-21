@@ -12,6 +12,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
 from ..core.parse_error import ParsingError
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
 from ..core.unchecked_base_model import construct_type
 from ..errors.bad_request_error import BadRequestError
 from ..errors.forbidden_error import ForbiddenError
@@ -19,6 +20,20 @@ from ..errors.internal_server_error import InternalServerError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.bad_request_error_body import BadRequestErrorBody
 from ..types.organization import Organization
+from .requests.patch_organization_connector_credentials_request_github import (
+    PatchOrganizationConnectorCredentialsRequestGithubParams,
+)
+from .requests.patch_organization_connector_credentials_request_google_drive import (
+    PatchOrganizationConnectorCredentialsRequestGoogleDriveParams,
+)
+from .requests.patch_organization_connector_credentials_request_notion import (
+    PatchOrganizationConnectorCredentialsRequestNotionParams,
+)
+from .requests.patch_organization_connector_credentials_request_onedrive import (
+    PatchOrganizationConnectorCredentialsRequestOnedriveParams,
+)
+from .types.get_organization_connector_credentials_response import GetOrganizationConnectorCredentialsResponse
+from .types.patch_organization_connector_credentials_response import PatchOrganizationConnectorCredentialsResponse
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -209,6 +224,217 @@ class RawOrganizationClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get_organization_connector_credentials(
+        self,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> HttpResponse[GetOrganizationConnectorCredentialsResponse]:
+        """
+        See which connectors sign users in through your own OAuth app instead of Supermemory's. Client secrets are never returned; hasClientSecret shows whether one is stored.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetOrganizationConnectorCredentialsResponse]
+            OAuth credentials for each connector
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "organization/connector-credentials",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetOrganizationConnectorCredentialsResponse,
+                    construct_type(
+                        type_=GetOrganizationConnectorCredentialsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def patch_organization_connector_credentials(
+        self,
+        *,
+        google_drive: typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams] = OMIT,
+        notion: typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams] = OMIT,
+        onedrive: typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams] = OMIT,
+        github: typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> HttpResponse[PatchOrganizationConnectorCredentialsResponse]:
+        """
+        Connect Google Drive, Notion, OneDrive or GitHub through your own OAuth app, so users see your app on the consent screen. Send clientId, clientSecret and enabled: true for a provider; omitted providers and fields stay unchanged. Register https://api.supermemory.ai/v3/connections/auth/callback/{provider} as the app's redirect URI. Requires an admin or owner.
+
+        Parameters
+        ----------
+        google_drive : typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams]
+            Google Drive OAuth app
+
+        notion : typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams]
+            Notion OAuth app
+
+        onedrive : typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams]
+            OneDrive OAuth app
+
+        github : typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams]
+            GitHub OAuth app
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PatchOrganizationConnectorCredentialsResponse]
+            Updated OAuth credentials for each connector
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "organization/connector-credentials",
+            method="PATCH",
+            json={
+                "google-drive": convert_and_respect_annotation_metadata(
+                    object_=google_drive,
+                    annotation=PatchOrganizationConnectorCredentialsRequestGoogleDriveParams,
+                    direction="write",
+                ),
+                "notion": convert_and_respect_annotation_metadata(
+                    object_=notion,
+                    annotation=PatchOrganizationConnectorCredentialsRequestNotionParams,
+                    direction="write",
+                ),
+                "onedrive": convert_and_respect_annotation_metadata(
+                    object_=onedrive,
+                    annotation=PatchOrganizationConnectorCredentialsRequestOnedriveParams,
+                    direction="write",
+                ),
+                "github": convert_and_respect_annotation_metadata(
+                    object_=github,
+                    annotation=PatchOrganizationConnectorCredentialsRequestGithubParams,
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PatchOrganizationConnectorCredentialsResponse,
+                    construct_type(
+                        type_=PatchOrganizationConnectorCredentialsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        construct_type(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawOrganizationClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -337,6 +563,217 @@ class AsyncRawOrganizationClient:
                     Organization,
                     construct_type(
                         type_=Organization,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        construct_type(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_organization_connector_credentials(
+        self,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> AsyncHttpResponse[GetOrganizationConnectorCredentialsResponse]:
+        """
+        See which connectors sign users in through your own OAuth app instead of Supermemory's. Client secrets are never returned; hasClientSecret shows whether one is stored.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetOrganizationConnectorCredentialsResponse]
+            OAuth credentials for each connector
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "organization/connector-credentials",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetOrganizationConnectorCredentialsResponse,
+                    construct_type(
+                        type_=GetOrganizationConnectorCredentialsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def patch_organization_connector_credentials(
+        self,
+        *,
+        google_drive: typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams] = OMIT,
+        notion: typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams] = OMIT,
+        onedrive: typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams] = OMIT,
+        github: typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+        extra_headers: typing.Optional[typing.Mapping[str, str]] = None,
+        extra_query: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        extra_body: typing.Optional[typing.Mapping[str, typing.Any]] = None,
+        timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
+    ) -> AsyncHttpResponse[PatchOrganizationConnectorCredentialsResponse]:
+        """
+        Connect Google Drive, Notion, OneDrive or GitHub through your own OAuth app, so users see your app on the consent screen. Send clientId, clientSecret and enabled: true for a provider; omitted providers and fields stay unchanged. Register https://api.supermemory.ai/v3/connections/auth/callback/{provider} as the app's redirect URI. Requires an admin or owner.
+
+        Parameters
+        ----------
+        google_drive : typing.Optional[PatchOrganizationConnectorCredentialsRequestGoogleDriveParams]
+            Google Drive OAuth app
+
+        notion : typing.Optional[PatchOrganizationConnectorCredentialsRequestNotionParams]
+            Notion OAuth app
+
+        onedrive : typing.Optional[PatchOrganizationConnectorCredentialsRequestOnedriveParams]
+            OneDrive OAuth app
+
+        github : typing.Optional[PatchOrganizationConnectorCredentialsRequestGithubParams]
+            GitHub OAuth app
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PatchOrganizationConnectorCredentialsResponse]
+            Updated OAuth credentials for each connector
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "organization/connector-credentials",
+            method="PATCH",
+            json={
+                "google-drive": convert_and_respect_annotation_metadata(
+                    object_=google_drive,
+                    annotation=PatchOrganizationConnectorCredentialsRequestGoogleDriveParams,
+                    direction="write",
+                ),
+                "notion": convert_and_respect_annotation_metadata(
+                    object_=notion,
+                    annotation=PatchOrganizationConnectorCredentialsRequestNotionParams,
+                    direction="write",
+                ),
+                "onedrive": convert_and_respect_annotation_metadata(
+                    object_=onedrive,
+                    annotation=PatchOrganizationConnectorCredentialsRequestOnedriveParams,
+                    direction="write",
+                ),
+                "github": convert_and_respect_annotation_metadata(
+                    object_=github,
+                    annotation=PatchOrganizationConnectorCredentialsRequestGithubParams,
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PatchOrganizationConnectorCredentialsResponse,
+                    construct_type(
+                        type_=PatchOrganizationConnectorCredentialsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
