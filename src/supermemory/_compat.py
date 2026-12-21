@@ -369,6 +369,17 @@ def _add_hook(client: httpx.Client | httpx.AsyncClient, hook: Callable[..., Any]
 _OWN_ATTRIBUTES = frozenset({"with_options", "copy", "api_key", "base_url", "timeout", "max_retries", "close"})
 
 
+def _merge_defaults(
+    current: Mapping[str, Any],
+    replacement: Mapping[str, Any] | None,
+    extra: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    merged = dict(current) if replacement is None else dict(replacement)
+    if extra:
+        merged.update(extra)
+    return merged
+
+
 class Supermemory(_GeneratedSupermemory):
     """Synchronous Supermemory client (3.x-compatible options; v5 API methods)."""
 
@@ -430,14 +441,12 @@ class Supermemory(_GeneratedSupermemory):
         options = dict(self._options)
         if self._owned_http_client:
             options["http_client"] = self._http_client
-        options["default_headers"] = set_default_headers or {
-            **options["default_headers"],
-            **(overrides.pop("default_headers", None) or {}),
-        }
-        options["default_query"] = set_default_query or {
-            **options["default_query"],
-            **(overrides.pop("default_query", None) or {}),
-        }
+        options["default_headers"] = _merge_defaults(
+            options["default_headers"], set_default_headers, overrides.pop("default_headers", None)
+        )
+        options["default_query"] = _merge_defaults(
+            options["default_query"], set_default_query, overrides.pop("default_query", None)
+        )
         options.update(overrides)
         return type(self)(**options)
 
@@ -515,14 +524,12 @@ class AsyncSupermemory(_GeneratedAsyncSupermemory):
         options = dict(self._options)
         if self._owned_http_client:
             options["http_client"] = self._http_client
-        options["default_headers"] = set_default_headers or {
-            **options["default_headers"],
-            **(overrides.pop("default_headers", None) or {}),
-        }
-        options["default_query"] = set_default_query or {
-            **options["default_query"],
-            **(overrides.pop("default_query", None) or {}),
-        }
+        options["default_headers"] = _merge_defaults(
+            options["default_headers"], set_default_headers, overrides.pop("default_headers", None)
+        )
+        options["default_query"] = _merge_defaults(
+            options["default_query"], set_default_query, overrides.pop("default_query", None)
+        )
         options.update(overrides)
         return type(self)(**options)
 

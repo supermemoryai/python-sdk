@@ -92,6 +92,33 @@ def test_with_options_keeps_settings() -> None:
     assert captured[0].headers["x-extra"] == "1"
 
 
+@pytest.mark.parametrize("set_headers", [{}, {"X-Replaced": "yes"}])
+def test_with_options_replaces_defaults(set_headers: dict[str, str]) -> None:
+    captured: list[httpx.Request] = []
+    client = _client(_ok(captured), default_headers={"X-App": "demo"}, default_query={"trace": "1"})
+    derived = client.with_options(set_default_headers=set_headers, set_default_query={})
+    derived.namespaces.list()
+    assert captured[0].headers.get("x-app") is None
+    assert captured[0].url.params.get("trace") is None
+    for name, value in set_headers.items():
+        assert captured[0].headers[name] == value
+
+
+async def test_async_with_options_clears_defaults() -> None:
+    captured: list[httpx.Request] = []
+    async_client = httpx.AsyncClient(transport=httpx.MockTransport(_ok(captured)))
+    client = AsyncSupermemory(
+        api_key="sm_test",
+        http_client=async_client,
+        default_headers={"X-App": "demo"},
+        default_query={"trace": "1"},
+    )
+    derived = client.with_options(set_default_headers={}, set_default_query={})
+    await derived.namespaces.list()
+    assert captured[0].headers.get("x-app") is None
+    assert captured[0].url.params.get("trace") is None
+
+
 @pytest.mark.parametrize(
     "status,cls",
     [
