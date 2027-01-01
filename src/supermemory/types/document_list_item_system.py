@@ -33,6 +33,11 @@ class DocumentListItemSystem(UncheckedBaseModel):
     Memory generation state, separate from status. dreaming while memories for the latest content are queued, being generated, or waiting for a retry after a failure; done once they are generated or when none are needed. Under dynamic dreaming, status can reach done minutes before dreamingStatus does.
     """
 
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why processing failed, such as a file over a size limit. Present only when status is failed and the reason is known
+    """
+
     memory_count: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="memoryCount"),

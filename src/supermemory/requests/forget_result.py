@@ -5,6 +5,7 @@ import typing
 import typing_extensions
 from .forget_error import ForgetErrorParams
 from .forget_match import ForgetMatchParams
+from .forget_result_superseded_item import ForgetResultSupersededItemParams
 
 
 class ForgetResultParams(typing_extensions.TypedDict):
@@ -21,4 +22,9 @@ class ForgetResultParams(typing_extensions.TypedDict):
     matches: typing.Sequence[ForgetMatchParams]
     """
     Memories selected by the operation, whether previewed or forgotten
+    """
+
+    superseded: typing_extensions.NotRequired[typing.Sequence[ForgetResultSupersededItemParams]]
+    """
+    Memories left unchanged because a newer version replaced them; absent when there are none
     """

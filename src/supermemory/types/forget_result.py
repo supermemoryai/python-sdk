@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .forget_error import ForgetError
 from .forget_match import ForgetMatch
+from .forget_result_superseded_item import ForgetResultSupersededItem
 
 
 class ForgetResult(UncheckedBaseModel):
@@ -23,6 +24,11 @@ class ForgetResult(UncheckedBaseModel):
     matches: typing.List[ForgetMatch] = pydantic.Field()
     """
     Memories selected by the operation, whether previewed or forgotten
+    """
+
+    superseded: typing.Optional[typing.List[ForgetResultSupersededItem]] = pydantic.Field(default=None)
+    """
+    Memories left unchanged because a newer version replaced them; absent when there are none
     """
 
     if IS_PYDANTIC_V2:
