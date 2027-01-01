@@ -24,6 +24,11 @@ class DocumentListItemSystemParams(typing_extensions.TypedDict):
     Memory generation state, separate from status. dreaming while memories for the latest content are queued, being generated, or waiting for a retry after a failure; done once they are generated or when none are needed. Under dynamic dreaming, status can reach done minutes before dreamingStatus does.
     """
 
+    error: typing_extensions.NotRequired[str]
+    """
+    Why processing failed, such as a file over a size limit. Present only when status is failed and the reason is known
+    """
+
     memory_count: typing_extensions.NotRequired[typing_extensions.Annotated[int, FieldMetadata(alias="memoryCount")]]
     """
     Number of live memories linked to this document in the requested namespace

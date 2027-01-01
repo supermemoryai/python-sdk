@@ -14,7 +14,12 @@ from .document_system_status import DocumentSystemStatus
 
 class DocumentSystem(UncheckedBaseModel):
     """
-    Processing status, lifecycle timestamps, and storage path maintained by Supermemory
+    Ingestion source, processing status, lifecycle timestamps, and storage path maintained by Supermemory
+    """
+
+    source: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Recorded ingestion source; null when unavailable
     """
 
     status: DocumentSystemStatus = pydantic.Field()
@@ -32,6 +37,11 @@ class DocumentSystem(UncheckedBaseModel):
     ]
     """
     Memory generation state, separate from status. dreaming while memories for the latest content are queued, being generated, or waiting for a retry after a failure; done once they are generated or when none are needed. Under dynamic dreaming, status can reach done minutes before dreamingStatus does.
+    """
+
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why processing failed, such as a file over a size limit. Present only when status is failed and the reason is known
     """
 
     created_at: typing_extensions.Annotated[

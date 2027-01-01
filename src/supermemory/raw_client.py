@@ -20,7 +20,9 @@ from .errors.conflict_error import ConflictError
 from .errors.forbidden_error import ForbiddenError
 from .errors.internal_server_error import InternalServerError
 from .errors.payment_required_error import PaymentRequiredError
+from .errors.service_unavailable_error import ServiceUnavailableError
 from .errors.unauthorized_error import UnauthorizedError
+from .errors.unprocessable_entity_error import UnprocessableEntityError
 from .requests.filter_expression import FilterExpressionParams
 from .requests.list_request_include import ListRequestIncludeParams
 from .requests.metadata_value import MetadataValueParams
@@ -185,6 +187,17 @@ class RawSupermemory:
                 )
             if _response.status_code == 409:
                 raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,
@@ -360,6 +373,17 @@ class RawSupermemory:
                         ),
                     ),
                 )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -486,6 +510,7 @@ class RawSupermemory:
         namespace: str,
         type: ListType,
         *,
+        cursor: typing.Optional[str] = None,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
         sort: typing.Optional[ListSort] = None,
@@ -508,6 +533,9 @@ class RawSupermemory:
 
         type : ListType
             Resource collection to list: source documents, extracted chunks, or learned memories
+
+        cursor : typing.Optional[str]
+            Opaque cursor from a previous response's `pagination.nextCursor`. When present, `page` is ignored and results continue after the last item of the previous page. Filters, sort, order and limit must match the request that produced the cursor.
 
         page : typing.Optional[int]
             One-based page number
@@ -539,6 +567,7 @@ class RawSupermemory:
             f"ns/{encode_path_param(namespace)}/list/{encode_path_param(type)}",
             method="POST",
             params={
+                "cursor": cursor,
                 "page": page,
                 "limit": limit,
                 "sort": sort,
@@ -597,6 +626,17 @@ class RawSupermemory:
                         typing.Any,
                         construct_type(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -772,6 +812,17 @@ class AsyncRawSupermemory:
                         ),
                     ),
                 )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 500:
                 raise InternalServerError(
                     headers=dict(_response.headers),
@@ -938,6 +989,17 @@ class AsyncRawSupermemory:
                         ),
                     ),
                 )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1064,6 +1126,7 @@ class AsyncRawSupermemory:
         namespace: str,
         type: ListType,
         *,
+        cursor: typing.Optional[str] = None,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
         sort: typing.Optional[ListSort] = None,
@@ -1086,6 +1149,9 @@ class AsyncRawSupermemory:
 
         type : ListType
             Resource collection to list: source documents, extracted chunks, or learned memories
+
+        cursor : typing.Optional[str]
+            Opaque cursor from a previous response's `pagination.nextCursor`. When present, `page` is ignored and results continue after the last item of the previous page. Filters, sort, order and limit must match the request that produced the cursor.
 
         page : typing.Optional[int]
             One-based page number
@@ -1117,6 +1183,7 @@ class AsyncRawSupermemory:
             f"ns/{encode_path_param(namespace)}/list/{encode_path_param(type)}",
             method="POST",
             params={
+                "cursor": cursor,
                 "page": page,
                 "limit": limit,
                 "sort": sort,
@@ -1175,6 +1242,17 @@ class AsyncRawSupermemory:
                         typing.Any,
                         construct_type(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        construct_type(
+                            type_=ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

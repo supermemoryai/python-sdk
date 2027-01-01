@@ -44,7 +44,7 @@ class MemoriesClient:
         timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
     ) -> ForgetResult:
         """
-        Remove exact memories from normal recall while preserving their audit history. Each ID is handled independently and any missing or ineligible memory is reported without rolling back successful changes.
+        Remove exact memories from normal recall while preserving their audit history. Each ID is handled independently and any missing or ineligible memory is reported without rolling back successful changes. An ID of an older version is not forgotten: it is reported in errors, and superseded gives the latest version's ID.
 
         Parameters
         ----------
@@ -212,7 +212,7 @@ class AsyncMemoriesClient:
         timeout: typing.Union[float, httpx.Timeout, None, NotGiven] = NOT_GIVEN,
     ) -> ForgetResult:
         """
-        Remove exact memories from normal recall while preserving their audit history. Each ID is handled independently and any missing or ineligible memory is reported without rolling back successful changes.
+        Remove exact memories from normal recall while preserving their audit history. Each ID is handled independently and any missing or ineligible memory is reported without rolling back successful changes. An ID of an older version is not forgotten: it is reported in errors, and superseded gives the latest version's ID.
 
         Parameters
         ----------

@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
     from .connector_deleted import ConnectorDeletedParams
     from .connector_link import ConnectorLinkParams
     from .connector_list import ConnectorListParams
+    from .connector_list_pagination import ConnectorListPaginationParams
     from .connector_run import ConnectorRunParams
     from .connector_run_system import ConnectorRunSystemParams
     from .connector_selection import ConnectorSelectionParams
@@ -69,6 +70,7 @@ if typing.TYPE_CHECKING:
     from .forget_error import ForgetErrorParams
     from .forget_match import ForgetMatchParams
     from .forget_result import ForgetResultParams
+    from .forget_result_superseded_item import ForgetResultSupersededItemParams
     from .google_drive_config import GoogleDriveConfigParams
     from .granola_config import GranolaConfigParams
     from .list_request_include import ListRequestIncludeParams
@@ -105,6 +107,7 @@ if typing.TYPE_CHECKING:
     from .namespace_deleted_queued import NamespaceDeletedQueuedParams
     from .namespace_details import NamespaceDetailsParams
     from .namespace_list import NamespaceListParams
+    from .namespace_list_pagination import NamespaceListPaginationParams
     from .namespace_system import NamespaceSystemParams
     from .organization import OrganizationParams
     from .pagination import PaginationParams
@@ -138,6 +141,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectorConfigValueParams": ".connector_config_value",
     "ConnectorDeletedParams": ".connector_deleted",
     "ConnectorLinkParams": ".connector_link",
+    "ConnectorListPaginationParams": ".connector_list_pagination",
     "ConnectorListParams": ".connector_list",
     "ConnectorParams": ".connector",
     "ConnectorRunParams": ".connector_run",
@@ -189,6 +193,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ForgetErrorParams": ".forget_error",
     "ForgetMatchParams": ".forget_match",
     "ForgetResultParams": ".forget_result",
+    "ForgetResultSupersededItemParams": ".forget_result_superseded_item",
     "GoogleDriveConfigParams": ".google_drive_config",
     "GranolaConfigParams": ".granola_config",
     "ListRequestIncludeParams": ".list_request_include",
@@ -219,6 +224,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NamespaceDeleted_DeletedParams": ".namespace_deleted",
     "NamespaceDeleted_QueuedParams": ".namespace_deleted",
     "NamespaceDetailsParams": ".namespace_details",
+    "NamespaceListPaginationParams": ".namespace_list_pagination",
     "NamespaceListParams": ".namespace_list",
     "NamespaceParams": ".namespace",
     "NamespaceSystemParams": ".namespace_system",
@@ -278,6 +284,7 @@ __all__ = [
     "ConnectorConfigValueParams",
     "ConnectorDeletedParams",
     "ConnectorLinkParams",
+    "ConnectorListPaginationParams",
     "ConnectorListParams",
     "ConnectorParams",
     "ConnectorRunParams",
@@ -329,6 +336,7 @@ __all__ = [
     "ForgetErrorParams",
     "ForgetMatchParams",
     "ForgetResultParams",
+    "ForgetResultSupersededItemParams",
     "GoogleDriveConfigParams",
     "GranolaConfigParams",
     "ListRequestIncludeParams",
@@ -359,6 +367,7 @@ __all__ = [
     "NamespaceDeleted_DeletedParams",
     "NamespaceDeleted_QueuedParams",
     "NamespaceDetailsParams",
+    "NamespaceListPaginationParams",
     "NamespaceListParams",
     "NamespaceParams",
     "NamespaceSystemParams",
